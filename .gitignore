@@ -1,0 +1,17 @@
+# Local settings may contain API keys / tokens
+.claude/settings.local.json
+.claude/settings.json
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

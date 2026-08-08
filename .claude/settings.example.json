@@ -1,0 +1,7 @@
+{
+  "env": {
+    "KEXUEHE1L_API_KEY": "sk-YOUR-API-KEY",
+    "KEXUEHE1L_BASE_URL": "https://api.anthropic.com",
+    "KEXUEHE1L_MODEL": "claude-sonnet-5"
+  }
+}

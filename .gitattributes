@@ -1,0 +1,15 @@
+# Normalize text files by default; let git handle EOL on checkout.
+* text=auto
+
+# setup.bat MUST be CRLF: cmd.exe `if (...)` blocks break under LF.
+*.bat text eol=crlf
+
+# Shell scripts use LF on all platforms.
+*.sh  text eol=lf
+
+# Python / Markdown / config: LF (cross-platform).
+*.py  text eol=lf
+*.md  text eol=lf
+*.toml text eol=lf
+*.txt text eol=lf
+*.json text eol=lf

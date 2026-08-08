@@ -1,0 +1,57 @@
+# KEXUEHE1LCode (ccp) 依赖清单
+# --------------------------------------------------------------------------
+# Python: >=3.10(3.10/3.11/3.12 推荐;3.14 已验证可跑但部分第三方库轮子滞后)
+#
+# 推荐装法(anaconda):
+#   conda create -n ccp python=3.10
+#   conda activate ccp
+#   pip install -r requirements.txt
+#   # Voice 录音若 pip 装 sounddevice 失败,改用 conda:
+#   #   conda install -c conda-forge sounddevice numpy
+#   # ChromeUse 装完还需下浏览器内核:
+#   #   playwright install chromium
+#
+# 安装后冒烟:
+#   python -m ccp -p "say hi"
+#   python -m ccp --version
+# --------------------------------------------------------------------------
+
+# === 核心依赖(必装,pyproject.toml 声明)===
+httpx>=0.27            # HTTP 客户端(API 调用 + http hook)
+rich>=13.0             # 终端渲染(REPL 输出)
+prompt_toolkit>=3.0    # 交互输入(REPL)
+pydantic>=2.5          # 数据校验
+anyio>=4.0             # 异步兼容层
+
+# === 可选:精确 token 计数 ===
+# 不装则用 rough_token_count(len/4 估算);装了 tiktoken 走精确 BPE 计数
+tiktoken>=0.7
+
+# === P5 子系统外部依赖(按需装,装上对应功能才可用)===
+
+# --- Voice 录音 + ASR(第十轮已接线)---
+# 需配 DOUBAO_ASR_APP_ID + DOUBAO_ASR_ACCESS_TOKEN 做转写
+# sounddevice 在 Windows pip 轮子自带 PortAudio DLL,一般可装;失败则用 conda-forge
+sounddevice>=0.4
+numpy>=1.24
+
+# --- ComputerUse 截图 + 键鼠控制 ---
+# env CCP_ENABLE_COMPUTER_USE=1 开启;需桌面会话(无头无效)
+mss>=9.0
+pyautogui>=0.9
+
+# --- ChromeUse 浏览器自动化 ---
+# env CCP_ENABLE_CHROME_USE=1 开启;装完务必 playwright install chromium
+playwright>=1.40
+
+# --- Langfuse trace(需真实接入时装)---
+# 需配 LANGFUSE_PUBLIC_KEY + LANGFUSE_SECRET_KEY
+langfuse>=2.0
+
+# --- Sentry 异常上报(需真实接入时装)---
+# 需配 SENTRY_DSN
+sentry-sdk>=2.0
+
+# --- Channels webhook HTTP server ---
+# 接收飞书/Slack/Discord/微信 webhook 推送
+aiohttp>=3.9

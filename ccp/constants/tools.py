@@ -1,0 +1,103 @@
+"""工具名常量与核心工具白名单。对应原版 src/constants/tools.ts。
+
+原版从各工具的 constants.ts/prompt.ts 导入工具名常量;此处集中定义。
+CORE_TOOLS 是始终加载的核心工具白名单(对应原版 CORE_TOOLS)。
+"""
+
+# ── 工具名常量(对应各 builtin-tools/*/constants.ts)──────────────
+FILE_READ_TOOL_NAME = "Read"
+FILE_EDIT_TOOL_NAME = "Edit"
+FILE_WRITE_TOOL_NAME = "Write"
+GLOB_TOOL_NAME = "Glob"
+GREP_TOOL_NAME = "Grep"
+BASH_TOOL_NAME = "Bash"
+POWERSHELL_TOOL_NAME = "PowerShell"
+NOTEBOOK_EDIT_TOOL_NAME = "NotebookEdit"
+AGENT_TOOL_NAME = "Agent"
+LEGACY_AGENT_TOOL_NAME = "Task"  # 向后兼容别名(原版 LEGACY_AGENT_TOOL_NAME)
+TODO_WRITE_TOOL_NAME = "TodoWrite"
+WEB_FETCH_TOOL_NAME = "WebFetch"
+WEB_SEARCH_TOOL_NAME = "WebSearch"
+ASK_USER_QUESTION_TOOL_NAME = "AskUserQuestion"
+SKILL_TOOL_NAME = "Skill"
+ENTER_PLAN_MODE_TOOL_NAME = "EnterPlanMode"
+EXIT_PLAN_MODE_V2_TOOL_NAME = "ExitPlanMode"
+TASK_CREATE_TOOL_NAME = "TaskCreate"
+TASK_UPDATE_TOOL_NAME = "TaskUpdate"
+TASK_LIST_TOOL_NAME = "TaskList"
+TASK_GET_TOOL_NAME = "TaskGet"
+TASK_OUTPUT_TOOL_NAME = "TaskOutput"
+TASK_STOP_TOOL_NAME = "TaskStop"
+SEARCH_EXTRA_TOOLS_TOOL_NAME = "SearchExtraTools"
+EXECUTE_EXTRA_TOOL_NAME = "ExecuteExtraTool"
+SYNTHETIC_OUTPUT_TOOL_NAME = "SyntheticOutput"
+SLEEP_TOOL_NAME = "Sleep"
+CRON_CREATE_TOOL_NAME = "CronCreate"
+CRON_DELETE_TOOL_NAME = "CronDelete"
+CRON_LIST_TOOL_NAME = "CronList"
+LSP_TOOL_NAME = "LSP"
+MCP_TOOL_NAME = "MCPTool"
+WORKFLOW_TOOL_NAME = "Workflow"
+ENTER_WORKTREE_TOOL_NAME = "EnterWorktree"
+EXIT_WORKTREE_TOOL_NAME = "ExitWorktree"
+SEND_MESSAGE_TOOL_NAME = "SendMessage"
+VERIFY_PLAN_EXECUTION_TOOL_NAME = "VerifyPlanExecution"
+TEAM_CREATE_TOOL_NAME = "TeamCreate"
+TEAM_DELETE_TOOL_NAME = "TeamDelete"
+EXECUTE_TOOL_NAME = "Execute"
+GOAL_TOOL_NAME = "GoalTool"
+
+# Bash/PowerShell 共同的 shell 工具名集合
+SHELL_TOOL_NAMES = (BASH_TOOL_NAME, POWERSHELL_TOOL_NAME)
+
+# ── 核心工具白名单(对应原版 CORE_TOOLS)──────────────────────────
+# 这些工具始终全量加载,不走 SearchExtraTools 按需发现
+# M6 修复:对齐原版,把已实现的 Task*/Sleep/Worktree/LSP/Workflow 等加入 core。
+# 测试夹具(原用 Sleep 作 deferred 夹具)已改用 SendMessageTool(deferred),
+# 故 Sleep 现可对齐原版进入 core。
+CORE_TOOLS: tuple[str, ...] = (
+    FILE_READ_TOOL_NAME,
+    FILE_EDIT_TOOL_NAME,
+    FILE_WRITE_TOOL_NAME,
+    GLOB_TOOL_NAME,
+    GREP_TOOL_NAME,
+    BASH_TOOL_NAME,
+    AGENT_TOOL_NAME,
+    TODO_WRITE_TOOL_NAME,
+    WEB_FETCH_TOOL_NAME,
+    WEB_SEARCH_TOOL_NAME,
+    ASK_USER_QUESTION_TOOL_NAME,
+    NOTEBOOK_EDIT_TOOL_NAME,
+    ENTER_PLAN_MODE_TOOL_NAME,
+    EXIT_PLAN_MODE_V2_TOOL_NAME,
+    SEARCH_EXTRA_TOOLS_TOOL_NAME,
+    EXECUTE_EXTRA_TOOL_NAME,
+    SKILL_TOOL_NAME,
+    CRON_CREATE_TOOL_NAME,
+    CRON_DELETE_TOOL_NAME,
+    CRON_LIST_TOOL_NAME,
+    MCP_TOOL_NAME,
+    # M6:原版 CORE_TOOLS 含以下已实现工具,此前误归 deferred
+    TASK_CREATE_TOOL_NAME,
+    TASK_UPDATE_TOOL_NAME,
+    TASK_LIST_TOOL_NAME,
+    TASK_GET_TOOL_NAME,
+    TASK_OUTPUT_TOOL_NAME,
+    TASK_STOP_TOOL_NAME,
+    ENTER_WORKTREE_TOOL_NAME,
+    EXIT_WORKTREE_TOOL_NAME,
+    LSP_TOOL_NAME,
+    WORKFLOW_TOOL_NAME,
+    SLEEP_TOOL_NAME,  # M6 修复:对齐原版进 core(测试夹具已改用 SendMessage)
+)
+
+# 子 agent 禁用的工具(对应原版 ALL_AGENT_DISALLOWED_TOOLS)
+ALL_AGENT_DISALLOWED_TOOLS: set[str] = {
+    TASK_OUTPUT_TOOL_NAME,
+    EXIT_PLAN_MODE_V2_TOOL_NAME,
+    ENTER_PLAN_MODE_TOOL_NAME,
+    AGENT_TOOL_NAME,  # 禁止递归嵌套 agent
+    ASK_USER_QUESTION_TOOL_NAME,
+    TASK_STOP_TOOL_NAME,
+    WORKFLOW_TOOL_NAME,
+}
