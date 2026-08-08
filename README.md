@@ -2,12 +2,15 @@
 
 Python 实现的交互式 AI 编码助手 CLI，灵感源自 Anthropic Claude Code。
 
-> 本项目仅供学习研究用途。Claude Code 的所有权利归 Anthropic 所有。
+> 本项目仅供学习研究用途。部分原生功能如接入IDE暂未实现。
 
 ## 快速开始
 
 > **快速配置 API(推荐)**:Windows 双击 `setup.bat`,选择 API 格式(Anthropic / OpenAI 兼容),
 > 填入 API Key 与模型名即可,配置写入 `.claude/settings.local.json`。也可按以下步骤手动操作。
+
+实现效果如下:
+<img width="1713" height="1150" alt="image" src="https://github.com/user-attachments/assets/87595839-74ec-46a7-b623-6b455f5934fe" />
 
 ```bash
 cd KEXUEHE1L-Code
@@ -25,7 +28,7 @@ python -m ccp -p "列出当前目录文件"   # 非交互一次性查询(--print
 python -m ccp --version
 ```
 
-## 五层架构(对应原版)
+## 五层架构
 
 ```
 交互层  cli.py + repl/         ← src/screens/REPL.tsx + main.tsx
